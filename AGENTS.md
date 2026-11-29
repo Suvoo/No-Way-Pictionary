@@ -11,6 +11,11 @@ is the source of truth** (what, why, architecture, API, deploy, eval results). T
 3. `backend/prompts.py`: everything Pip is told. `backend/scorer.py`: how speech becomes a scored guess.
 4. `backend/app.py` (routes) and `backend/tavus.py` (the only Tavus API client).
 
+## Which path?
+- **Asked to run, try, demo or deploy the app:** `make up`. Needs Docker only. Do not install Python or Node for this.
+- **Asked to change code:** `make setup` once, then `make dev` (hot reload). Needs Python 3.9+ and Node 20+ on the
+  machine; everything installs into the project folder (`.venv`, `frontend/node_modules`). Run `make check` after.
+
 ## Run it (one command)
 ```bash
 make up            # Docker only: builds + runs everything on http://localhost:8080 (creates .env if missing)

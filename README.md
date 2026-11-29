@@ -164,7 +164,14 @@ There are three ways to try it:
 
 ### Run it locally
 
-**Prerequisite: Docker** ([Docker Desktop](https://www.docker.com/products/docker-desktop/) on Mac or Windows, installed and **running**; it includes Docker Compose). That's it: no Python, Node or database to install.
+**What you need depends on what you want to do:**
+
+| You want to | You need | Command |
+|---|---|---|
+| **Just run it** (try it, review it, demo it) | **Docker** only | `make up` |
+| **Develop on it** (change code, hot reload) | **Python 3.9+ and Node 20+** (no Docker) | `make setup` once, then `make dev` ([details](#working-on-the-code)) |
+
+**To just run it: Docker** ([Docker Desktop](https://www.docker.com/products/docker-desktop/) on Mac or Windows, installed and **running**; it includes Docker Compose). That's it: no Python, Node or database to install.
 - `git` to clone, or use **Code > Download ZIP** on GitHub instead.
 - `make` is optional. It's only a shortcut, and `docker compose up --build` does the same thing.
 - A Tavus API key is optional: without one it runs in demo mode.
@@ -207,10 +214,11 @@ It's the same Docker image everywhere. The image builds the React app and FastAP
 | `PUBLIC_URL` + `TAVUS_CALLBACK_SECRET` | no | signed webhooks (post-call transcript). On Render the URL is automatic and the blueprint generates the secret |
 | `TAVUS_FACE_ID` | no | a stock face from the Tavus Face Library |
 
+<a name="working-on-the-code"></a>
 <details>
 <summary><b>Working on the code</b>: dev server with hot reload, all commands</summary>
 
-Needs Python 3.9+ and Node 20+.
+Needs **Python 3.9+ and Node 20+** on your machine; that's all (no Docker). `make setup` creates a `.venv` and installs everything into the project folder, nothing system-wide.
 
 ```bash
 make setup     # once: venv + pip + npm, copies .env.example to .env
